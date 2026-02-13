@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special for Bub 💙</title>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Poppins:wght@400;600&family=Satisfy&display=swap" rel="stylesheet">
+    <style>
+        :root { --biru-muda: #e3f2fd; --biru-tua: #1976d2; --merah-error: #ff4d4d; }
+        body { margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow: hidden; background-color: #000; font-family: 'Poppins', sans-serif; transition: background 1s ease; }
+        .container { text-align: center; width: 90%; max-width: 400px; z-index: 10; position: relative; }
+        .hidden { display: none !important; }
+        button { background: var(--biru-tua); color: #fff; border: none; padding: 12px 25px; border-radius: 50px; font-weight: bold; cursor: pointer; margin-top: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+
+        /* 1. SYSTEM FAILURE */
+        #layar1 { font-family: 'Courier Prime', monospace; color: var(--merah-error); }
+        .progress-bar { width: 100%; height: 15px; border: 1px solid var(--merah-error); margin: 20px 0; }
+        .fill { height: 100%; background: var(--merah-error); width: 0%; }
+
+        /* 2. KADO */
+        .kado { font-size: 100px; cursor: pointer; animation: bounce 0.8s infinite alternate; }
+        @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-20px); } }
+
+        /* 3. UMUM */
+        .kotak-putih { background: rgba(255, 255, 255, 0.95); padding: 30px; border-radius: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); color: #333; }
+        
+        /* 4. CAKE & LETTER */
+        .cake { font-size: 80px; margin-bottom: 10px; }
+        .letter { background: #fff9c4; padding: 25px; border-radius: 5px; font-family: 'Satisfy', cursive; text-align: left; line-height: 1.6; box-shadow: inset 0 0 50px rgba(0,0,0,0.05); font-size: 18px; min-height: 120px; display: flex; align-items: center; }
+
+        /* DECORATION */
+        .love-bg { position: absolute; pointer-events: none; animation: floatUp 4s linear infinite; z-index: 1; }
+        @keyframes floatUp { 0% { transform: translateY(110vh) scale(0); opacity: 1; } 100% { transform: translateY(-10vh) scale(1.5); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <audio id="musik" loop><source src="https://www.mboxdrive.com/nothings.mp3" type="audio/mpeg"></audio>
+
+    <div id="layar1" class="container">
+        <h2 style="letter-spacing: 3px;">SYSTEM FAILURE</h2>
+        <div class="progress-bar"><div id="fill" class="fill"></div></div>
+        <p id="status" style="color:#fff">Loading feelings... 0%</p>
+        <div id="btnFix" class="hidden">
+            <p style="color:#fff; font-size: 13px;">Hati penuh! Kosongkan masa lalu?</p>
+            <button onclick="mulaiWeb()" style="background:var(--merah-error)">Bersihkan Masa Lalu</button>
+        </div>
+    </div>
+
+    <div id="layar2" class="container hidden">
+        <div class="kado" onclick="klikKado()">🎁</div>
+        <h2 style="color:var(--biru-tua)">Ketuk kado berkali-kali!</h2>
+        <p id="infoKlik" style="color:var(--biru-tua); font-weight:bold;"></p>
+    </div>
+
+    <div id="layar3" class="container hidden kotak-putih">
+        <div class="cake">🎂</div>
+        <h2 style="color:var(--biru-tua)">Happy Birthday!</h2>
+        <p>Make a wish dulu ya sayang... 💙</p>
+        <button onclick="pindahKeSurat()">Buka Surat Cinta 💌</button>
+    </div>
+
+    <div id="layar4" class="container hidden kotak-putih">
+        <div class="letter" id="isiSurat"></div>
+        <button id="btnNext" onclick="tampilPesan()">Lanjut 💙</button>
+    </div>
+
+    <script>
+        let p = 0, k = 5, sIndex = 0;
+        const lagu = document.getElementById('musik');
+        const surat = [
+            "Hi sayangku, hi gantengku... 💙",
+            "Selamat ulang tahun ya! Hari ini semesta lagi ngerayain hadirnya kamu.",
+            "Makasih ya udah lahir, dan makasih udah milih aku buat nemenin hari-hari kamu.",
+            "Mungkin aku nggak bisa kasih dunia, tapi aku janji bakal kasih kasih sayang yang nggak bakal habis.",
+            "Tetap jadi kamu yang baik, yang sabar, dan yang selalu bikin aku ngerasa beruntung.",
+            "Semoga semua mimpi-mimpi kamu pelan-pelan jadi nyata ya, aku bakal selalu dukung kamu di sini.",
+            "Nothing's gonna change my love for you, today, tomorrow, and forever.",
+            "ILOPYUUU SEKEBONNN!!! 🌳💙🌳",
+            "Mwah mwah mwahhh! 😘🥰💋"
+        ];
+
+        // Loading awal
+        window.onload = () => {
+            let int = setInterval(() => {
+                p++; document.getElementById('fill').style.width = p + "%";
+                document.getElementById('status').innerText = "Loading feelings... " + p + "%";
+                if(p>=100) { clearInterval(int); document.getElementById('btnFix').classList.remove('hidden'); }
+            }, 30);
+        };
+
+        function mulaiWeb() {
+            lagu.play(); document.body.style.background = "var(--biru-muda)";
+            document.getElementById('layar1').classList.add('hidden');
+            document.getElementById('layar2').classList.remove('hidden');
+        }
+
+        function klikKado() {
+            k--; if(k>0) document.getElementById('infoKlik').innerText = k + " klik lagi...";
+            else { 
+                document.getElementById('layar2').classList.add('hidden');
+                document.getElementById('layar3').classList.remove('hidden');
+                setInterval(createLove, 300);
+            }
+        }
+
+        function pindahKeSurat() { 
+            document.getElementById('layar3').classList.add('hidden'); 
+            document.getElementById('layar4').classList.remove('hidden'); 
+            tampilPesan(); 
+        }
+
+        function tampilPesan() {
+            if(sIndex < surat.length) {
+                document.getElementById('isiSurat').innerText = surat[sIndex]; sIndex++;
+            } else {
+                document.getElementById('isiSurat').innerHTML = "<b>Selesai!</b><br>Have a great day, My Love! 💙";
+                document.getElementById('btnNext').innerText = "Ulangi? 😘";
+                document.getElementById('btnNext').onclick = () => { location.reload(); };
+            }
+        }
+
+        function createLove() {
+            const l = document.createElement("div"); l.className = "love-bg"; l.innerHTML = "💙";
+            l.style.left = Math.random() * 100 + "vw"; l.style.animationDuration = (Math.random() * 2 + 2) + "s";
+            document.body.appendChild(l); setTimeout(() => l.remove(), 4000);
+        }
+    </script>
+</body>
+</html>
